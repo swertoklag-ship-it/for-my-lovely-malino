@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Для любимой девушки ♥</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="yarn-bg"></div>
+<div class="top-bar">
+  <button id="btn-back" class="knit-icon-btn hidden-btn" onclick="goBack()" aria-label="Назад"></button>
+  <button id="btn-music" class="knit-icon-btn" onclick="toggleMusic()" aria-label="Музыка"></button>
+</div>
+<section id="screen-1" class="screen active">
+  <div id="speech-1" class="speech-bubble">Погладь меня, я соскучился ♥</div>
+  <div id="pusheen-1" class="character-box" onclick="tapPusheen1(event)"></div>
+  <h1 class="knitted-title">Для любимой девушки</h1>
+  <button class="soft-white-btn" onclick="navigateTo(2,'forward')"><span>Next</span><span class="arrow-right-slot"></span></button>
+</section>
+<section id="screen-2" class="screen">
+  <div class="knit-card">
+    <h2 class="knitted-title">Хочешь посмотреть со мной фильм?</h2>
+    <div id="choice-buttons" class="choice-row">
+      <button class="pink-action-btn" onclick="showMovieForm()">Да ♥</button>
+      <button id="btn-no" onmouseenter="dodgeNo(event)" ontouchstart="dodgeNo(event)" onclick="dodgeNo(event)">Нет</button>
+    </div>
+    <div id="movie-form" style="display:none;margin-top:10px">
+      <div class="form-group"><label for="inp-genre">1. Какой жанр выберем?</label><input id="inp-genre" class="knit-input" type="text" placeholder="Комедия, мелодрама, мультик..."></div>
+      <div class="form-group"><label for="inp-title">2. Название фильма</label><input id="inp-title" class="knit-input" type="text" placeholder="Впиши название фильма..."></div>
+      <div class="form-group"><label for="inp-date">3. Когда устроим просмотр?</label><input id="inp-date" class="knit-input" type="date"></div>
+      <div class="form-group"><label>4. Через что смотреть будем?</label>
+        <div class="platform-chips">
+          <div class="platform-chip selected" onclick="selectPlatform(this,'Rave')">Rave</div>
+          <div class="platform-chip" onclick="selectPlatform(this,'VK')">VK</div>
+          <div class="platform-chip" onclick="selectPlatform(this,'Teams')">Teams</div>
+          <div class="platform-chip" onclick="selectPlatform(this,'Discord')">Discord</div>
+          <div class="platform-chip" onclick="selectPlatform(this,'С планшета, когда приду к тебе')">С планшета, когда приду к тебе</div>
+        </div>
+      </div>
+      <button class="pink-action-btn" style="width:100%;margin-top:6px" onclick="submitMovie()"><span>Подтвердить выбор</span><span class="arrow-right-white"></span></button>
+    </div>
+  </div>
+</section>
+<section id="screen-3" class="screen">
+  <h2 class="knitted-title">Ура! Нас ждет уютный киновечер, люблю тебя ♥</h2>
+  <div class="subtitle-soft">Это будет классно!</div>
+  <div id="speech-3" class="speech-bubble">Нажми на меня — я уже приготовил попкорн!</div>
+  <div id="pusheen-3" class="character-box" onclick="tapPusheen3(event)"></div>
+  <div class="ticket-wrapper">
+    <div class="ticket-header">♥ ПРИГЛАСИТЕЛЬНЫЙ НА ДВОИХ ♥</div>
+    <div class="ticket-row"><span class="ticket-label">Фильм:</span><span id="t-title" class="ticket-val">Наш любимый фильм</span></div>
+    <div class="ticket-row"><span class="ticket-label">Жанр:</span><span id="t-genre" class="ticket-val">Уютный вечер</span></div>
+    <div class="ticket-row"><span class="ticket-label">Дата:</span><span id="t-date" class="ticket-val">Скоро</span></div>
+    <div class="ticket-row"><span class="ticket-label">Где смотрим:</span><span id="t-platform" class="ticket-val">Rave</span></div>
+  </div>
+  <button class="soft-white-btn" onclick="navigateTo(4,'forward')"><span>Дальше</span><span class="arrow-right-slot"></span></button>
+</section>
+<section id="screen-4" class="screen">
+  <h2 class="knitted-title">Спасибо, что делаешь меня счастливее с каждым днем</h2>
+  <div id="speech-4" class="speech-bubble">Нажми на нас, чтобы обнять ещё крепче ♥</div>
+  <div id="hug-pair" class="character-box" onclick="tapHugPair(event)"></div>
+  <div style="width:100%;display:flex;justify-content:center;margin-top:6px">
+    <button class="pink-action-btn" onclick="shareTicket()"><span>Отправить мне ♥</span></button>
+  </div>
+</section>
+<div id="rolling-yarn-overlay"><div id="red-thread"></div><div id="red-yarn-ball"></div></div>
+<div id="ticket-modal" class="modal-backdrop" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="ticket-header" style="border:none;margin:0">Наш билетик готов ♥</div>
+    <img id="generated-ticket-img" src="" alt="Пригласительный">
+    <div class="modal-hint">Зажми картинку пальцем, чтобы сохранить или отправить, либо нажми кнопку ниже:</div>
+    <div class="modal-actions">
+      <button class="pink-action-btn" style="width:100%" onclick="triggerNativeShare()">Поделиться в приложении</button>
+      <button class="soft-white-btn" style="width:100%;padding:10px 18px;font-size:.95rem" onclick="copyInviteText()">Скопировать текст ответа</button>
+      <button style="background:none;border:none;color:#9e5870;font-weight:800;padding:6px;cursor:pointer" onclick="document.getElementById('ticket-modal').classList.remove('open')">Закрыть</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
